@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.alphorm.controllers.EventController"  style="-fx-background-color:#dddd;">
+   <!-- Interface principale -->
+    <BorderPane prefWidth="1100" prefHeight="700" style="-fx-background-color: transparent;">
+
+        <!-- Bannière -->
+        <top>
+            <HBox alignment="CENTER" style="-fx-background-color: #0d6efd;">
+                <padding>
+                    <Insets top="20" bottom="20" left="30" right="30"/>
+                </padding>
+                <Label text="Gestion Événementielle"
+                       style="-fx-font-size: 24px; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+        </top>
+
+        <!-- Corps -->
+        <center>
+            <HBox spacing="30">
+                <padding>
+                    <Insets top="30" bottom="30" left="30" right="30"/>
+                </padding>
+
+                <!-- Formulaire élargi -->
+                <TitledPane text="📄 Publier un événement" expanded="true" prefWidth="580"
+                            HBox.hgrow="NEVER"
+                            style="-fx-font-size: 16px; -fx-font-weight: bold;">
+                    <VBox spacing="15" style="-fx-background-color: white;">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+
+                        <HBox spacing="10">
+                            <Label text="Titre :" minWidth="100" style="-fx-font-weight: bold;"/>
+                            <TextField fx:id="titreField" promptText="Ex: Conférence DevOps" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+                        <HBox spacing="10">
+                            <Label text="Catégorie :" minWidth="100" style="-fx-font-weight: bold;"/>
+                            <ComboBox fx:id="categorieBox" promptText="Choisir une catégorie" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+                        <HBox spacing="10">
+                            <Label text="Image :" minWidth="100" style="-fx-font-weight: bold;"/>
+                            <Button text="Choisir une image" onAction="#choisirImage"/>
+                            <ImageView fx:id="imagePreview" fitHeight="100" fitWidth="150" preserveRatio="true"/>
+                        </HBox>
+
+                        <HBox spacing="10">
+                            <Label text="Contenu :" minWidth="100" alignment="TOP_LEFT" style="-fx-font-weight: bold;"/>
+                            <TextArea fx:id="contenuArea" promptText="Description de l’événement"
+                                      prefRowCount="4" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+
+
+                        <Button text="✅ Publier"
+                                style="-fx-background-color: #198754; -fx-text-fill: white; -fx-font-weight: bold;" onAction="#enregistrer"/>
+                    </VBox>
+                </TitledPane>
+
+                <!-- Grille ajustée -->
+                <VBox VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
+                    <TitledPane text="📋 Événements publiés" expanded="true"
+                                style="-fx-font-size: 16px; -fx-font-weight: bold;">
+                        <ScrollPane fitToWidth="true" fitToHeight="true">
+                            <TilePane fx:id="grilleEvenements"
+                                      hgap="20" vgap="20" prefColumns="2"
+                                      style="-fx-background-color: white;">
+                                <padding>
+                                    <Insets top="20" right="20" bottom="20" left="20"/>
+                                </padding>
+                            </TilePane>
+                        </ScrollPane>
+                    </TitledPane>
+                </VBox>
+            </HBox>
+        </center>
+
+        <!-- Footer -->
+        <bottom>
+            <HBox alignment="CENTER" style="-fx-background-color: #f8f9fa;">
+                <padding>
+                    <Insets top="10" bottom="10" left="20" right="20"/>
+                </padding>
+                <Label text="© 2026 - Module Gestion Événementiel - Conçu pour ALPHORM"
+                       style="-fx-font-size: 13px; -fx-text-fill: #6c757d;"/>
+            </HBox>
+        </bottom>
+    </BorderPane>
+</StackPane>
