@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="12dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="6dp">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Image -->
+        <ImageView
+            android:id="@+id/eventImage"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/rh2" />
+
+        <!-- Titre -->
+        <TextView
+            android:id="@+id/eventTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Conférence DevOps"
+            android:textColor="#0d6efd"
+
+            android:textSize="21sp"
+            android:textStyle="bold" />
+
+        <!-- Métadonnées -->
+        <TextView
+            android:id="@+id/publierLe"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📅 Publié le  20/10/2025"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#032B47"
+            android:layout_marginTop="4dp" />
+        <TextView
+            android:id="@+id/categorie"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📁 Formation"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#032B47"
+            android:layout_marginTop="4dp" />
+        <TextView
+            android:id="@+id/eventContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Introduction aux pratiques DevOps en environnement multi-machine, avec audit métier et CI/CD."
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:layout_marginTop="8dp"
+            android:lineSpacingExtra="4dp"
+            android:textColor="#212529"
+            android:layout_marginBottom="12dp"/>
+        <!-- Séparateur -->
+        <View
+            android:layout_width="match_parent"
+
+            android:layout_height="1dp"
+            android:background="#CCCCCC"
+            android:layout_marginBottom="12dp"/>
+        <TextView
+            android:id="@+id/reactions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="👁️ 128 vues - 💬 3 commentaires"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#032B47"
+            android:layout_marginTop="4dp" />        <!-- Contenu -->
+
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>
